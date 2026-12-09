@@ -6,9 +6,9 @@
 # Enable Rewrite Engine
 RewriteEngine On
 
-# Force HTTPS (descomentar si tienes SSL)
-# RewriteCond %{HTTPS} off
-# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # Remove www (opcional - descomentar si quieres)
 # RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
@@ -72,9 +72,9 @@ ErrorDocument 500 /500.html
     ExpiresByType image/x-icon "access plus 1 month"
     
     # CSS and JavaScript - Cache muy corto para desarrollo
-    ExpiresByType text/css "access plus 1 hour"
-    ExpiresByType application/javascript "access plus 1 hour"
-    ExpiresByType text/javascript "access plus 1 hour"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
     
     # Fonts - Cache moderado
     ExpiresByType font/woff "access plus 1 month"
@@ -95,9 +95,7 @@ ErrorDocument 500 /500.html
 <IfModule mod_headers.c>
     # Cache static assets - Cache más corto para desarrollo
     <FilesMatch "\.(css|js)$">
-        Header set Cache-Control "public, max-age=3600, must-revalidate"
-        Header set Pragma "no-cache"
-        Header set Last-Modified "Thu, 01 Jan 1970 00:00:00 GMT"
+        Header set Cache-Control "public, max-age=604800, must-revalidate"
     </FilesMatch>
     
     # Cache images - Cache moderado
@@ -112,9 +110,7 @@ ErrorDocument 500 /500.html
     
     # HTML files - Sin caché para desarrollo
     <FilesMatch "\.(html|htm)$">
-        Header set Cache-Control "no-cache, no-store, must-revalidate"
-        Header set Pragma "no-cache"
-        Header set Expires "0"
+        Header set Cache-Control "public, max-age=600, must-revalidate"
     </FilesMatch>
 </IfModule>
 

@@ -1,23 +1,12 @@
 User-agent: *
 Allow: /
 
-# Sitemap
 Sitemap: https://atdperu.pe/sitemap.xml
 
-# Disallow admin areas (if any)
 Disallow: /admin/
 Disallow: /private/
-
-# Allow all main pages
-Allow: /index.html
-Allow: /nosotros.html
-Allow: /servicios.html
-Allow: /experiencia.html
-Allow: /contacto.html
-Allow: /trabaja-con-nosotros.html
-
-# Allow images and assets
-Allow: /images/
-Allow: /css/
-Allow: /js/
-Allow: /fonts/
+Disallow: /test-contact-form.html
+Disallow: /scripts/
+Disallow: /contact_log.txt
+Disallow: /error_log.json
+Disallow: /rate_limit.json
