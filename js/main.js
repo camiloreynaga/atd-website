@@ -6,7 +6,6 @@
 // Wait for DOM to be fully loaded
 document.addEventListener("DOMContentLoaded", function () {
   // Initialize all components
-  initLoader();
   initNavigation();
   initHeroSwiper();
   initPartnersSwiper();
@@ -23,25 +22,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // Add resize event listener
   window.addEventListener("resize", handleResize);
 });
-
-/**
- * Loading Spinner Management
- */
-function initLoader() {
-  const loader = document.getElementById("loader");
-
-  if (loader) {
-    // Hide loader after page loads
-    window.addEventListener("load", () => {
-      setTimeout(() => {
-        loader.classList.add("hidden");
-        setTimeout(() => {
-          loader.style.display = "none";
-        }, 500);
-      }, 1000);
-    });
-  }
-}
 
 /**
  * Navigation Management
@@ -349,25 +329,104 @@ function initPeruMap() {
       maxZoom: 18,
     }).addTo(map);
 
-    // Define work locations with coordinates and project info
+    // Locations derived from experiencia.html + brochure corporate footprint
     const workLocations = [
       {
         name: "Cusco",
         lat: -13.5319,
         lng: -71.9675,
         projects: [
-          "Data Center Movistar",
-          "Hotel Belmond Monasterio",
-          "Hotel Belmond Nazarenas",
+          "COOPAC Santo Domingo — sede / atención al público",
+          "IEP Raimondi",
+          "Caja Cusco — innovación, comedor y oficinas",
+          "Oficinas administrativas Av. Los Incas",
+          "Terminal terrestre Cruz del Sur",
+          "Centro educativo Growing Up",
+          "Tribunas deportivas CEP / obras institucionales",
+          "PETAR — cámara de bombeo y mantenimiento",
+          "Belmond Monasterio y Palacio Nazarenas",
         ],
         icon: "🏗️",
+      },
+      {
+        name: "Sicuani",
+        lat: -14.2697,
+        lng: -71.2264,
+        projects: ["Agencia bancaria Sicuani"],
+        icon: "🏦",
+      },
+      {
+        name: "Machu Picchu / Valle Sagrado",
+        lat: -13.1631,
+        lng: -72.545,
+        projects: [
+          "Belmond Sanctuary Lodge",
+          "Belmond Hotel Río Sagrado",
+          "Taypikala Urubamba",
+        ],
+        icon: "🏔️",
+      },
+      {
+        name: "Puerto Maldonado",
+        lat: -12.5933,
+        lng: -69.1891,
+        projects: [
+          "Agencia Puerto Maldonado",
+          "Sede principal COOPAC Santo Domingo",
+        ],
+        icon: "🌳",
+      },
+      {
+        name: "Arequipa",
+        lat: -16.409,
+        lng: -71.5375,
+        projects: ["Oficina informativa La Pampilla", "Obras y servicios en la región"],
+        icon: "🌋",
       },
       {
         name: "Lima",
         lat: -12.0464,
         lng: -77.0428,
-        projects: ["Oficinas Claro", "Data Center Tecnocom"],
+        projects: [
+          "Agencia San Juan de Lurigancho",
+          "Proyectos corporativos (Movistar / Claro)",
+        ],
         icon: "🏢",
+      },
+      {
+        name: "Ica",
+        lat: -14.0678,
+        lng: -75.7286,
+        projects: ["Oficina informativa Ica"],
+        icon: "☀️",
+      },
+      {
+        name: "Chincha",
+        lat: -13.4178,
+        lng: -76.1325,
+        projects: ["Oficina informativa Chincha"],
+        icon: "🏦",
+      },
+      {
+        name: "Huancavelica",
+        lat: -12.7872,
+        lng: -74.9731,
+        projects: ["Agencia Huancavelica"],
+        icon: "🏛️",
+      },
+      {
+        name: "Huanta — Ayacucho",
+        lat: -12.9333,
+        lng: -74.25,
+        projects: ["Área de atención al público Movistar Huanta"],
+        icon: "📱",
+      },
+      {
+        name: "Tacna",
+        lat: -18.0146,
+        lng: -70.2536,
+        projects: ["Agencia Tacna"],
+        icon: "🏦",
       },
       {
         name: "Piura",
@@ -375,27 +434,6 @@ function initPeruMap() {
         lng: -80.6328,
         projects: ["Caja Piura", "Caja Sullana"],
         icon: "🏦",
-      },
-      {
-        name: "Arequipa",
-        lat: -16.409,
-        lng: -71.5375,
-        projects: ["SEDAPAR", "Obras Civiles"],
-        icon: "🏭",
-      },
-      {
-        name: "Trujillo",
-        lat: -8.1116,
-        lng: -79.0288,
-        projects: ["Coopac Santo Domingo", "Coopac Dile"],
-        icon: "🏛️",
-      },
-      {
-        name: "Machu Picchu",
-        lat: -13.1631,
-        lng: -72.545,
-        projects: ["Hotel Belmond Machu Picchu", "Hotel Belmond Rio Sagrado"],
-        icon: "🏔️",
       },
     ];
 
@@ -405,14 +443,14 @@ function initPeruMap() {
         .bindPopup(`
           <div class="map-popup">
             <h6 class="fw-bold mb-2">${location.icon} ${location.name}</h6>
-            <p class="mb-1"><strong>Proyectos:</strong></p>
+            <p class="mb-1"><strong>Experiencia reportada:</strong></p>
             <ul class="list-unstyled mb-0">
               ${location.projects
                 .map((project) => `<li>• ${project}</li>`)
                 .join("")}
             </ul>
           </div>
-        `);
+        `, { maxWidth: 320 });
 
       // Add custom icon
       const customIcon = L.divIcon({
@@ -663,37 +701,15 @@ function initPerformanceOptimizations() {
  * Accessibility Enhancements
  */
 function initAccessibility() {
-  // Add skip to content link
-  const skipLink = document.createElement("a");
-  skipLink.href = "#main-content";
-  skipLink.textContent = "Saltar al contenido principal";
-  skipLink.className = "sr-only sr-only-focusable position-absolute";
-  skipLink.style.cssText =
-    "top: -40px; left: 6px; z-index: 1001; padding: 8px 16px; background: #000; color: #fff; text-decoration: none;";
-
-  document.body.insertBefore(skipLink, document.body.firstChild);
-
-  // Add main content landmark
+  // Ensure main landmark exists without injecting skip links
   const mainContent =
     document.querySelector("main") || document.querySelector("#page");
-  if (mainContent) {
+  if (mainContent && !mainContent.id) {
     mainContent.id = "main-content";
+  }
+  if (mainContent && !mainContent.getAttribute("role")) {
     mainContent.setAttribute("role", "main");
   }
-
-  // Enhance keyboard navigation
-  const focusableElements = document.querySelectorAll(
-    'a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])'
-  );
-
-  focusableElements.forEach((element) => {
-    element.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" && element.tagName === "A") {
-        e.preventDefault();
-        element.click();
-      }
-    });
-  });
 }
 
 /**
@@ -810,7 +826,6 @@ document.addEventListener("DOMContentLoaded", function () {
 // Export functions for use in other modules (if using modules)
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
-    initLoader,
     initNavigation,
     initHeroSwiper,
     initPartnersSwiper,
