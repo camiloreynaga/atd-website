@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap
-Sitemap: https://atdperu.com/sitemap.xml
+Sitemap: https://atdperu.pe/sitemap.xml
 
 # Disallow admin areas (if any)
 Disallow: /admin/

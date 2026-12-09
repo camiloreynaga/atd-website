@@ -158,7 +158,7 @@ RewriteRule ^([^\.]+)$ $1.html [NC,L]
 
 # Prevent hotlinking (opcional - descomentar si quieres)
 # RewriteCond %{HTTP_REFERER} !^$
-# RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?atdperu.com [NC]
+# RewriteCond %{HTTP_REFERER} !^http(s)?://(www\.)?atdperu.pe [NC]
 # RewriteRule \.(jpg|jpeg|png|gif|webp)$ - [F]
 
 # Custom error pages
