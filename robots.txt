@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atdperu.pe/sitemap.xml
+
+Disallow: /admin/
+Disallow: /private/
+Disallow: /test-contact-form.html
+Disallow: /scripts/
+Disallow: /contact_log.txt
+Disallow: /error_log.json
+Disallow: /rate_limit.json

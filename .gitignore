@@ -1,0 +1,5 @@
+﻿images/brands_carousel/_from_brochure/
+scripts/
+__pycache__/
+_tmp*
+.ftp-deploy-sync-state.json
