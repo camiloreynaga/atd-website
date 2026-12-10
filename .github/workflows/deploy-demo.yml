@@ -1,0 +1,38 @@
+name: Deploy demo.atdperu.pe
+
+on:
+  push:
+    branches:
+      - new-website
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Upload via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .cpanel.yml
+            sass/**
+            CACHE-MANAGEMENT.md
+            CONTACT-FORM-README.md
+            README.md
+            update-versions.bat
+            file-versions.json
+            _tmp*
+            __pycache__/**
+            **/.ftp-deploy-sync-state.json
