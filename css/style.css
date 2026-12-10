@@ -1628,6 +1628,60 @@ p.hero-title {
   background: #f8f9fa;
 }
 
+.portfolio-full-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.portfolio-full-link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.obras-viewer-page {
+  background: #f4f5f7;
+}
+
+.obras-viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.obras-viewer-page-item {
+  margin: 0 auto;
+  max-width: 920px;
+  background: #fff;
+  padding: 0.75rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 20, 25, 0.08);
+}
+
+.obras-viewer-page-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+}
+
+.obras-viewer-page-item figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+@media print {
+  .obras-viewer-page .obras-viewer,
+  .obras-viewer-page .obras-viewer-toolbar {
+    display: none !important;
+  }
+}
+
 .filter-btn {
   border-radius: 25px;
   padding: 0.5rem 1.5rem;
